@@ -1,0 +1,10 @@
+__pycache__/
+*.bak
+*.log
+*.tmp
+*.zip
+.env
+.env.*
+config.yaml
+profiles/
+work/
