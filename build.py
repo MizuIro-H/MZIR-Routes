@@ -19,6 +19,7 @@ qx = ['[policy]', 'url-latency-benchmark = MZIR-Auto, server-tag-regex=.+, check
 for name, options in policies.items():
     qx.append('static = '+', '.join([name]+list(map(qname,options))))
 qx += ['', '[filter_local]']
+remote_qx = []
 rules = []
 for line in read('routes.txt').splitlines():
     fields = line.partition('#')[0].split()
@@ -41,6 +42,10 @@ for line in read('routes.txt').splitlines():
             m,q = 'DOMAIN-SUFFIX','host-suffix'
         rules.append(f'{m},{t},{policy}'+(',no-resolve' if '/' in t else ''))
         qx.append(f'{q}, {t}, {qname(policy)}')
+        # 局域网和大陆 IP 兜底随本机配置保留，Final 已在上方单独处理。
+        if category not in ('LAN', 'Geo'):
+            remote_qx.append(qx[-1])
+write('MZIR-QX.list','\n'.join(remote_qx))
 write('QuantumultX.conf','\n'.join(qx))
 write('MZIR-Routes.js', read('party.template.js').replace('__POLICIES__',json.dumps(policies,indent=2)).replace('__RULES__',json.dumps(rules,indent=4)))
 write('Mihomo-rules.yaml','rules:\n'+'\n'.join('  - '+json.dumps(r) for r in rules))

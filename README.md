@@ -3,7 +3,7 @@
 适用于 Clash Party 和 Quantumult X 的个人分流配置。订阅提供节点，公共分流规则由此目录维护。仅需调整域名或网段时，编辑 `routes.txt` 并运行 `python build.py`，将生成文件与源文件一起提交。请勿提交订阅链接、账号密钥或客户端运行目录。
 
 - `party.template.js` 管理策略组与订阅合并逻辑。
-- `build.py` 定义业务组默认出口，生成 `MZIR-Routes.js`、`Mihomo-rules.yaml` 和 `QuantumultX.conf`。
+- `build.py` 定义业务组默认出口，生成 `MZIR-Routes.js`、`Mihomo-rules.yaml`、`QuantumultX.conf` 和 `MZIR-QX.list`。
 - `MZIR-Routes-Windows-UU.js` 单独维护 Windows 进程规则。
 
 
@@ -59,6 +59,20 @@
 - 更新 Discord 时访问 Flathub 与运行 Discord 是两类流量。无需为此将 Discord 整体改为直连。
 
 ## Quantumult X
+
+### 远程分流
+
+保留个人订阅、DNS、重写和证书。使用 `QuantumultX.conf` 中的策略组，在 `[filter_remote]` 顶部加入以下一行：
+
+```ini
+https://raw.githubusercontent.com/MizuIro-H/MZIR-Routes/main/MZIR-QX.list, tag=MZIR-Routes, update-interval=86400, opt-parser=false, enabled=true
+```
+
+不要指定 force-policy，列表中的每条规则都有自己的出口。首次导入后更新该资源，后续更新间隔为一天。保留本地 LAN、个人例外、GeoIP CN 及唯一的 final，移除已迁移的同名本地业务规则。首次下载失败时，未匹配流量可能走兜底策略。策略组名称和本地规则不会随列表更新。
+
+维护时修改 routes.txt，执行 python build.py，将生成的 MZIR-QX.list 一同提交。请勿提交个人 Profile。
+
+### 本地分流（备用）
 
 先复制现有配置留作回退。QuantumultX.conf 是合并片段，保留原服务器、DNS 及通用设置。把 [policy] 合入同名区段，移除冲突的旧组，将 [filter_local] 替换成片段的本地规则，只保留一个 final。停用先于本地规则命中的旧远程分流。MZIR-Auto 使用延迟选择，默认正则涵盖所有带标签节点。无 Windows 进程规则。恢复原配置即可回退。
 
