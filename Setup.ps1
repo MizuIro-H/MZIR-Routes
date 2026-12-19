@@ -22,7 +22,7 @@ if($Rollback){
   }
   $entry=@"
   - id: $id
-    name: PersonalRoutes Base 0.2
+    name: MZIR-Routes Base 0.2
     type: local
     ext: js
     global: true
@@ -34,7 +34,7 @@ $stamp=Get-Date -Format 'yyyyMMdd-HHmmss-fff'
 $backup="$file.$stamp.bak"
 $temp="$file.$stamp.tmp"
 [IO.File]::WriteAllText($temp,$next,$utf)
-if(!$Rollback){[IO.File]::Copy((Join-Path $PSScriptRoot 'PersonalRoutes.js'),$dest)}
+if(!$Rollback){[IO.File]::Copy((Join-Path $PSScriptRoot 'MZIR-Routes.js'),$dest)}
 [IO.File]::Replace($temp,$file,$backup)
 if($Rollback -and (Test-Path -LiteralPath $dest)){[IO.File]::Move($dest,"$dest.$stamp.bak")}
 Write-Host "Backup: $backup"

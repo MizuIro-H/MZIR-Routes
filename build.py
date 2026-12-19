@@ -7,15 +7,15 @@ def read(name):
 def write(name, data):
     (root/name).write_text(data+'\n', encoding='utf-8')
 policies = {
-    'PR-AI':['PR-Proxy','DIRECT'],
-    'PR-Game':['DIRECT','PR-Proxy'],
-    'PR-Download':['DIRECT','PR-Proxy'],
-    'PR-Final':['PR-Proxy','DIRECT']
+    'MZIR-AI':['MZIR-Proxy','DIRECT'],
+    'MZIR-Game':['DIRECT','MZIR-Proxy'],
+    'MZIR-Download':['DIRECT','MZIR-Proxy'],
+    'MZIR-Final':['MZIR-Proxy','DIRECT']
 }
 def qname(p):
     return p.lower() if p in ('DIRECT','REJECT') else p
-qx = ['[policy]', 'url-latency-benchmark = PR-Auto, server-tag-regex=.+, check-interval=600, tolerance=80',
-      'static = PR-Proxy, PR-Auto, server-tag-regex=.+']
+qx = ['[policy]', 'url-latency-benchmark = MZIR-Auto, server-tag-regex=.+, check-interval=600, tolerance=80',
+      'static = MZIR-Proxy, MZIR-Auto, server-tag-regex=.+']
 for name, options in policies.items():
     qx.append('static = '+', '.join([name]+list(map(qname,options))))
 qx += ['', '[filter_local]']
@@ -42,5 +42,8 @@ for line in read('routes.txt').splitlines():
         rules.append(f'{m},{t},{policy}'+(',no-resolve' if '/' in t else ''))
         qx.append(f'{q}, {t}, {qname(policy)}')
 write('QuantumultX.conf','\n'.join(qx))
-write('PersonalRoutes.js', read('party.template.js').replace('__POLICIES__',json.dumps(policies,indent=2)).replace('__RULES__',json.dumps(rules,indent=4)))
+write('MZIR-Routes.js', read('party.template.js').replace('__POLICIES__',json.dumps(policies,indent=2)).replace('__RULES__',json.dumps(rules,indent=4)))
 write('Mihomo-rules.yaml','rules:\n'+'\n'.join('  - '+json.dumps(r) for r in rules))
+# 旧客户端过渡用，两个旧文件均由新版生成，避免重复维护。
+for suffix in ('.js', '-Windows-UU.js'):
+    (root/('PersonalRoutes'+suffix)).write_bytes((root/('MZIR-Routes'+suffix)).read_bytes())
