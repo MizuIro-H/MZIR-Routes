@@ -54,7 +54,7 @@
 
 在 Clash Party 中将公共覆写放在 Smart Core Override 之后。若最终规则仍以 `MATCH,Smart Group` 收尾，公共规则没有接管分流。仅添加 Smart Core Override 不会加载本项目。公共覆写会替换订阅规则，使用全局覆写会影响所有订阅。
 
-- QQ 更新入口固定直连。TUN 下解析到 Fake-IP 不能说明实际出口，保留原有 DNS 设置。
+- QQ 更新由大陆网站规则统一直连，覆盖 `cn`、`qq.com` 和 `gtimg.com`。TUN 下解析到 Fake-IP 不能说明实际出口，保留原有 DNS 设置。
 - Flatpak 从 `dl.flathub.org` 拉取仓库内容时使用 PR-Download，默认直连。若直连不稳定，可将 PR-Download 切至 PR-Proxy，Steam 和 Epic 下载会一同切换。Flathub 网页仍走 PR-Proxy，跳转到其他主机后按目标域名重新匹配。
 - 更新 Discord 时访问 Flathub 与运行 Discord 是两类流量。无需为此将 Discord 整体改为直连。
 

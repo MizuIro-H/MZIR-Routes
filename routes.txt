@@ -12,8 +12,6 @@ PR-AI Claude anthropic.com claude.ai claude.com claudeusercontent.com claudeasse
 PR-AI GoogleAI gemini.google.com aistudio.google.com ai.google.dev antigravity.google antigravity.google.com generativelanguage.googleapis.com cloudaicompanion.googleapis.com cloudcode-pa.googleapis.com daily-cloudcode-pa.googleapis.com aiplatform.googleapis.com
 PR-AI xAI grok.com x.ai
 DIRECT ChinaAI deepseek.com bigmodel.cn zhipuai.cn kimi.com moonshot.cn qwen.ai doubao.com
-# QQ 客户端更新固定直连，独立于下载策略。其余 .cn 和 qq.com 由 CN 规则覆盖。
-DIRECT TencentCDN =qqdl.gtimg.cn =dldir1.qq.com =dldir1v6.qq.com gtimg.com
 # 只有仓库下载入口跟随下载策略，网站及其他子域保留开发代理。
 PR-Download FlathubRepo =dl.flathub.org
 PR-Proxy Dev github.com github.io githubassets.com githubusercontent.com githubcopilot.com ghcr.io gitlab.com docker.io docker.com quay.io npmjs.org npmjs.com pypi.org pythonhosted.org crates.io rustup.rs nuget.org flathub.org brew.sh huggingface.co openrouter.ai
@@ -29,6 +27,6 @@ PR-Proxy Social telegram.org t.me telegram.me discord.com discord.gg discordapp.
 PR-Proxy Google google.com googleapis.com gstatic.com googleusercontent.com google.co.jp google.com.hk gmail.com googlevideo.net ggpht.com
 DIRECT Apple apple.com icloud.com icloud.net icloud-content.com me.com apple-cloudkit.com
 DIRECT Microsoft microsoft.com microsoftonline.com live.com onedrive.com 1drv.com 1drv.ms sharepoint.com outlook.com
-DIRECT CN netease.com cn qq.com wechat.com weixin.com bilibili.com bilivideo.com biliapi.net biliapi.com hdslb.com acgvideo.com iqiyi.com qiyi.com youku.com 163.com 126.com baidu.com bdstatic.com taobao.com tmall.com jd.com alipay.com alicdn.com zhihu.com zhimg.com douyin.com weibo.com sina.com.cn mi.com xiaomi.com huawei.com csdn.net gitee.com
+DIRECT CN netease.com cn qq.com gtimg.com wechat.com weixin.com bilibili.com bilivideo.com biliapi.net biliapi.com hdslb.com acgvideo.com iqiyi.com qiyi.com youku.com 163.com 126.com baidu.com bdstatic.com taobao.com tmall.com jd.com alipay.com alicdn.com zhihu.com zhimg.com douyin.com weibo.com sina.com.cn mi.com xiaomi.com huawei.com csdn.net gitee.com
 DIRECT Geo CN
 PR-Final Final *
