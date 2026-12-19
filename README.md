@@ -43,12 +43,20 @@
 | PR-Proxy | Smart Group 或 PR-Auto | 统一代理，可手动选节点。开发、媒体、Google、Steam 商店和社区共用 |
 | PR-AI | PR-Proxy | 境外 AI |
 | PR-Game | DIRECT | 已列出的游戏服务域名 |
-| PR-Download | DIRECT | 已列出的 Steam、Epic 下载域名 |
+| PR-Download | DIRECT | Flathub 仓库入口、已列出的 Steam 和 Epic 下载域名 |
 | PR-Final | PR-Proxy | 未匹配流量 |
 
 后四组仅在 DIRECT 和 PR-Proxy 之间切换。Smart 可因目标不同选择不同节点。需要同一节点时在 PR-Proxy 选具体节点。客户端可能记住旧选择。
 
 国内 AI、常用国内域名、大陆 IP、Office、常用 Apple 和 Microsoft 服务、局域网及 UU 域名默认直连。详细范围见 routes.txt。更具体的服务例外在通用域名前。未覆盖的联机 IP、UDP 或 CDN 仍可能进入兜底组。UU 直连不保证绕过 TUN。客户端 DNS 设置可能覆盖 UU 的 Fake-IP 例外。
+
+## Linux 软件更新
+
+在 Clash Party 中将公共覆写放在 Smart Core Override 之后。若最终规则仍以 `MATCH,Smart Group` 收尾，公共规则没有接管分流。仅添加 Smart Core Override 不会加载本项目。公共覆写会替换订阅规则，使用全局覆写会影响所有订阅。
+
+- QQ 更新入口固定直连。TUN 下解析到 Fake-IP 不能说明实际出口，保留原有 DNS 设置。
+- Flatpak 从 `dl.flathub.org` 拉取仓库内容时使用 PR-Download，默认直连。若直连不稳定，可将 PR-Download 切至 PR-Proxy，Steam 和 Epic 下载会一同切换。Flathub 网页仍走 PR-Proxy，跳转到其他主机后按目标域名重新匹配。
+- 更新 Discord 时访问 Flathub 与运行 Discord 是两类流量。无需为此将 Discord 整体改为直连。
 
 ## Quantumult X
 
