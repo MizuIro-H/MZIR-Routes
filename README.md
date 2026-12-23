@@ -1,4 +1,4 @@
-# MZIR-ClashParty-v1
+# MZIR-Route
 
 [下载整合覆写](https://raw.githubusercontent.com/MizuIro-H/MZIR-Routes/main/MZIR-ClashParty-v1.js) · [旧版归档](Archive/README.md) · [Quantumult X 远程分流](https://raw.githubusercontent.com/MizuIro-H/MZIR-Routes/main/MZIR-QX.list)
 
