@@ -8,7 +8,7 @@
 
 1. 保留 Smart 内核，关闭内置 Smart Core Override。停用 Office CN Direct、MZIR-Routes、MZIR-Routes-Windows-UU 和 MZIR Japan IEPL。保留旧条目方便回退。
 2. 在覆写页面只启用一份 `MZIR-ClashParty-v1.js`，命名为 `MZIR-ClashParty-v1`。推荐下载到本地导入，开机时无需在线获取脚本。也可以使用上方下载链接作为远程覆写。
-3. 使用规则模式。在 MZIR-Manual 中选 MZIR-Auto(Smart Group) 启用智能选路，选具体节点即可固定。再次选择自动组可恢复智能选路。
+3. 使用规则模式。在 MZIR-Manual 中选 MZIR-Auto 启用智能选路，选具体节点即可固定。再次选择自动组可恢复智能选路。
 4. 回退时停用 v1，恢复之前启用的覆写。旧版远程地址需在 main/ 后添加 Archive/0.2/。旧版安装器仅用于旧版布局。
 
 自动组从内联节点中匹配日本 IEPL S01–S04、S07–S11 和免费日本 1–7。免费节点权重为 0.1，付费节点为 1。降权不保证付费节点优先，也不表示固定概率。下载专用节点仅供手选。名称不匹配或只有 provider 时，自动组会拒绝连接，请手选节点或修改模板内的匹配条件。UU 默认路径为 `C:\Program Files (x86)\Netease\UU`。
@@ -17,8 +17,8 @@
 
 | 名称 | 初始选择 | 用途 |
 |---|---|---|
-| MZIR-Auto(Smart Group) | Smart | 日本候选节点自动选路 |
-| MZIR-Manual | MZIR-Auto(Smart Group) | 统一代理，可手动选节点。开发、媒体、Google、Steam 商店和社区共用 |
+| MZIR-Auto | Smart | 日本候选节点自动选路 |
+| MZIR-Manual | MZIR-Auto | 统一代理，可手动选节点。开发、媒体、Google、Steam 商店和社区共用 |
 | MZIR-AI | MZIR-Manual | 境外 AI |
 | MZIR-Game | DIRECT | 已列出的游戏服务域名 |
 | MZIR-Download | DIRECT | Flathub 仓库入口、已列出的 Steam 和 Epic 下载域名 |

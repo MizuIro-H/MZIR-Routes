@@ -11,7 +11,7 @@ function main(config) {
   const choices = {};
   if (providers.length) choices.use = providers;
   const pool = nodes.filter(n=>paid.test(n)).concat(nodes.filter(n=>free.test(n)));
-  const autoName = 'MZIR-Auto(Smart Group)';
+  const autoName = 'MZIR-Auto';
   const auto = pool.length ? {
     name:autoName, type:'smart', proxies:pool, tolerance:80,
     'policy-priority':'免费-日本:0.1', uselightgbm:false, collectdata:false
