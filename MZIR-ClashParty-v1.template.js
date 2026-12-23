@@ -14,7 +14,7 @@ function main(config) {
   const autoName = 'MZIR-Auto';
   const auto = pool.length ? {
     name:autoName, type:'fallback', proxies:pool,
-    url:'https://www.gstatic.com/generate_204', interval:60, timeout:5000, lazy:false
+    url:'https://www.gstatic.com/generate_204', interval:300, timeout:5000, lazy:true, 'max-failed-times':2
   } : {name:autoName,type:'select',proxies:['REJECT']};
   if (!pool.length) console.log('MZIR: 日本候选为空，请在 MZIR-Select 手选节点。');
   const selector = {name:'MZIR-Select', type:'select', proxies:[autoName].concat(nodes)};
