@@ -272,6 +272,7 @@ function main(config) {
     "GEOIP,CN,DIRECT",
     "MATCH,MZIR-Final"
 ];
+  config.rules.unshift('AND,((PROCESS-NAME,apl_ref.exe),(DOMAIN-SUFFIX,ppy.sh)),MZIR-Select');
   return applyWindowsUU(config);
 }
 
