@@ -8,3 +8,15 @@ __pycache__/
 config.yaml
 profiles/
 work/
+
+# Private client profiles, subscriptions and certificates
+*.prev
+*.local.conf
+MZIR-QX-Remote.conf
+QXPFV*.conf
+profile.yaml
+override.yaml
+mihomo.yaml
+*.p12
+*.pfx
+*.key

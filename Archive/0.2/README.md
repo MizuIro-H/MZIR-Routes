@@ -1,5 +1,7 @@
 # MZIR-Routes 0.2
 
+> 本目录为个人自用规则的历史版本，不推荐直接套用。详见[免责声明](../../README.md#免责声明)。
+
 适用于 Clash Party 和 Quantumult X 的个人分流配置。订阅提供节点，公共分流规则由此目录维护。仅需调整域名或网段时，编辑 `routes.txt` 并运行 `python build.py`，将生成文件与源文件一起提交。请勿提交订阅链接、账号密钥或客户端运行目录。
 
 - `party.template.js` 管理策略组与订阅合并逻辑。

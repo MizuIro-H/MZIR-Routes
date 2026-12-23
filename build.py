@@ -17,10 +17,10 @@ def policy_name(policy):
 clash_policies = {name: list(map(policy_name, opts)) for name, opts in policies.items()}
 def qname(p):
     return p.lower() if p in ('DIRECT','REJECT') else policy_name(p)
-qx = ['[policy]', 'static = MZIR-Select, MZIR-Auto, server-tag-regex=.+']
+qx = ['[policy]', 'static = MZIR-Select, MZIR-Auto, proxy']
 for name, options in policies.items():
     qx.append('static = '+', '.join([name]+list(map(qname,options))))
-qx += ['available = MZIR-Auto, 🇯🇵 日本S01 | IEPL, 🇯🇵 日本S02 | IEPL, 🇯🇵 日本S03 | IEPL, 🇯🇵 日本S04 | IEPL, 🇯🇵 日本S07 | IEPL, 🇯🇵 日本S08 | IEPL, 🇯🇵 日本S09 | IEPL, 🇯🇵 日本S10 | IEPL, 🇯🇵 日本S11 | IEPL, 🇯🇵 免费-日本1-Ver.7, 🇯🇵 免费-日本2-Ver.8, 🇯🇵 免费-日本3-Ver.7, 🇯🇵 免费-日本4-Ver.8, 🇯🇵 免费-日本5-Ver.9, 🇯🇵 免费-日本6-Ver.8, 🇯🇵 免费-日本7-Ver.2', '', '[filter_local]']
+qx += ['available = MZIR-Auto, EXAMPLE-PRIMARY, EXAMPLE-BACKUP', '', '[filter_local]']
 remote_qx = []
 rules = []
 for line in read('routes.txt').splitlines():
