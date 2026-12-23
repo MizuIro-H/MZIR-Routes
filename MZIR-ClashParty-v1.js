@@ -1,6 +1,6 @@
 // MZIR-ClashParty-v1 | 2026-12-23 | Clash Party + mihomo-smart
 // 作为唯一的本地 JS 覆写启用。关闭内置 Smart Core Override，保留 Smart 内核。
-// 规则为导出时的快照。手选全部节点，自动组只使用本订阅内联日本节点。
+// 规则为导出时的快照。自动选路与手动固定共用日本节点池。
 function main(config) {
   const paid = /^(🇯🇵\s*)?日本S(0[1-47-9]|1[01])\s*\|\s*IEPL\s*$/;
   const free = /^(🇯🇵\s*)?免费-日本[1-7]-Ver\.\d+\s*$/;
@@ -8,36 +8,32 @@ function main(config) {
   const nodes = (config.proxies || []).map(p => p.name).filter(Boolean);
   const providers = Object.keys(config['proxy-providers'] || {});
   if (!nodes.length && !providers.length) throw Error('MZIR-ClashParty-v1 缺少节点来源');
-  const choices = {};
-  if (providers.length) choices.use = providers;
   const pool = nodes.filter(n=>paid.test(n)).concat(nodes.filter(n=>free.test(n)));
   const autoName = 'MZIR-Auto';
   const auto = pool.length ? {
     name:autoName, type:'smart', proxies:pool, tolerance:80,
     'policy-priority':'免费-日本:0.1', uselightgbm:false, collectdata:false
   } : {name:autoName,type:'select',proxies:['REJECT']};
-  if (!pool.length) console.log('MZIR: 日本候选为空，自动模式暂停，请在 MZIR-Manual 手选节点。');
-  const selector = Object.assign({}, choices, {name:'MZIR-Manual',type:'select',
-    proxies:[auto.name].concat(nodes)});
+  if (!pool.length) console.log('MZIR: 日本候选为空，请检查订阅和节点名称。');
   const policies = {
   "MZIR-AI": [
-    "MZIR-Manual",
+    "MZIR-Auto",
     "DIRECT"
   ],
   "MZIR-Game": [
     "DIRECT",
-    "MZIR-Manual"
+    "MZIR-Auto"
   ],
   "MZIR-Download": [
     "DIRECT",
-    "MZIR-Manual"
+    "MZIR-Auto"
   ],
   "MZIR-Final": [
-    "MZIR-Manual",
+    "MZIR-Auto",
     "DIRECT"
   ]
 };
-  const groups = [auto, selector];
+  const groups = [auto];
   for (const name of Object.keys(policies)) {
     groups.push({name, type:'select', proxies:policies[name]});
   }
@@ -123,27 +119,27 @@ function main(config) {
     "DOMAIN-SUFFIX,qwen.ai,DIRECT",
     "DOMAIN-SUFFIX,doubao.com,DIRECT",
     "DOMAIN,dl.flathub.org,MZIR-Download",
-    "DOMAIN-SUFFIX,github.com,MZIR-Manual",
-    "DOMAIN-SUFFIX,github.io,MZIR-Manual",
-    "DOMAIN-SUFFIX,githubassets.com,MZIR-Manual",
-    "DOMAIN-SUFFIX,githubusercontent.com,MZIR-Manual",
-    "DOMAIN-SUFFIX,githubcopilot.com,MZIR-Manual",
-    "DOMAIN-SUFFIX,ghcr.io,MZIR-Manual",
-    "DOMAIN-SUFFIX,gitlab.com,MZIR-Manual",
-    "DOMAIN-SUFFIX,docker.io,MZIR-Manual",
-    "DOMAIN-SUFFIX,docker.com,MZIR-Manual",
-    "DOMAIN-SUFFIX,quay.io,MZIR-Manual",
-    "DOMAIN-SUFFIX,npmjs.org,MZIR-Manual",
-    "DOMAIN-SUFFIX,npmjs.com,MZIR-Manual",
-    "DOMAIN-SUFFIX,pypi.org,MZIR-Manual",
-    "DOMAIN-SUFFIX,pythonhosted.org,MZIR-Manual",
-    "DOMAIN-SUFFIX,crates.io,MZIR-Manual",
-    "DOMAIN-SUFFIX,rustup.rs,MZIR-Manual",
-    "DOMAIN-SUFFIX,nuget.org,MZIR-Manual",
-    "DOMAIN-SUFFIX,flathub.org,MZIR-Manual",
-    "DOMAIN-SUFFIX,brew.sh,MZIR-Manual",
-    "DOMAIN-SUFFIX,huggingface.co,MZIR-Manual",
-    "DOMAIN-SUFFIX,openrouter.ai,MZIR-Manual",
+    "DOMAIN-SUFFIX,github.com,MZIR-Auto",
+    "DOMAIN-SUFFIX,github.io,MZIR-Auto",
+    "DOMAIN-SUFFIX,githubassets.com,MZIR-Auto",
+    "DOMAIN-SUFFIX,githubusercontent.com,MZIR-Auto",
+    "DOMAIN-SUFFIX,githubcopilot.com,MZIR-Auto",
+    "DOMAIN-SUFFIX,ghcr.io,MZIR-Auto",
+    "DOMAIN-SUFFIX,gitlab.com,MZIR-Auto",
+    "DOMAIN-SUFFIX,docker.io,MZIR-Auto",
+    "DOMAIN-SUFFIX,docker.com,MZIR-Auto",
+    "DOMAIN-SUFFIX,quay.io,MZIR-Auto",
+    "DOMAIN-SUFFIX,npmjs.org,MZIR-Auto",
+    "DOMAIN-SUFFIX,npmjs.com,MZIR-Auto",
+    "DOMAIN-SUFFIX,pypi.org,MZIR-Auto",
+    "DOMAIN-SUFFIX,pythonhosted.org,MZIR-Auto",
+    "DOMAIN-SUFFIX,crates.io,MZIR-Auto",
+    "DOMAIN-SUFFIX,rustup.rs,MZIR-Auto",
+    "DOMAIN-SUFFIX,nuget.org,MZIR-Auto",
+    "DOMAIN-SUFFIX,flathub.org,MZIR-Auto",
+    "DOMAIN-SUFFIX,brew.sh,MZIR-Auto",
+    "DOMAIN-SUFFIX,huggingface.co,MZIR-Auto",
+    "DOMAIN-SUFFIX,openrouter.ai,MZIR-Auto",
     "DOMAIN,mirrors.tuna.tsinghua.edu.cn,DIRECT",
     "DOMAIN,mirrors.ustc.edu.cn,DIRECT",
     "DOMAIN,mirrors.aliyun.com,DIRECT",
@@ -153,10 +149,10 @@ function main(config) {
     "DOMAIN-SUFFIX,steamcontent.com,MZIR-Download",
     "DOMAIN-SUFFIX,steamserver.net,MZIR-Download",
     "DOMAIN,steamcdn-a.akamaihd.net,MZIR-Download",
-    "DOMAIN-SUFFIX,steampowered.com,MZIR-Manual",
-    "DOMAIN-SUFFIX,steamcommunity.com,MZIR-Manual",
-    "DOMAIN-SUFFIX,steamstatic.com,MZIR-Manual",
-    "DOMAIN-SUFFIX,steamusercontent.com,MZIR-Manual",
+    "DOMAIN-SUFFIX,steampowered.com,MZIR-Auto",
+    "DOMAIN-SUFFIX,steamcommunity.com,MZIR-Auto",
+    "DOMAIN-SUFFIX,steamstatic.com,MZIR-Auto",
+    "DOMAIN-SUFFIX,steamusercontent.com,MZIR-Auto",
     "DOMAIN-SUFFIX,steamgames.com,MZIR-Game",
     "DOMAIN-SUFFIX,steam-chat.com,MZIR-Game",
     "DOMAIN,epicgames-download1.akamaized.net,MZIR-Download",
@@ -177,49 +173,49 @@ function main(config) {
     "DOMAIN-SUFFIX,epicgames.com,MZIR-Game",
     "DOMAIN-SUFFIX,xboxlive.com,MZIR-Game",
     "DOMAIN-SUFFIX,xbox.com,MZIR-Game",
-    "DOMAIN-SUFFIX,youtube.com,MZIR-Manual",
-    "DOMAIN-SUFFIX,youtu.be,MZIR-Manual",
-    "DOMAIN-SUFFIX,googlevideo.com,MZIR-Manual",
-    "DOMAIN-SUFFIX,ytimg.com,MZIR-Manual",
-    "DOMAIN-SUFFIX,youtube-nocookie.com,MZIR-Manual",
-    "DOMAIN-SUFFIX,youtubei.googleapis.com,MZIR-Manual",
-    "DOMAIN-SUFFIX,youtube.googleapis.com,MZIR-Manual",
-    "DOMAIN-SUFFIX,netflix.com,MZIR-Manual",
-    "DOMAIN-SUFFIX,nflxvideo.net,MZIR-Manual",
-    "DOMAIN-SUFFIX,nflximg.net,MZIR-Manual",
-    "DOMAIN-SUFFIX,nflxso.net,MZIR-Manual",
-    "DOMAIN-SUFFIX,nflxext.com,MZIR-Manual",
-    "DOMAIN-SUFFIX,disneyplus.com,MZIR-Manual",
-    "DOMAIN-SUFFIX,dssott.com,MZIR-Manual",
-    "DOMAIN-SUFFIX,spotify.com,MZIR-Manual",
-    "DOMAIN-SUFFIX,scdn.co,MZIR-Manual",
-    "DOMAIN-SUFFIX,spotifycdn.com,MZIR-Manual",
-    "DOMAIN-SUFFIX,telegram.org,MZIR-Manual",
-    "DOMAIN-SUFFIX,t.me,MZIR-Manual",
-    "DOMAIN-SUFFIX,telegram.me,MZIR-Manual",
-    "DOMAIN-SUFFIX,discord.com,MZIR-Manual",
-    "DOMAIN-SUFFIX,discord.gg,MZIR-Manual",
-    "DOMAIN-SUFFIX,discordapp.com,MZIR-Manual",
-    "DOMAIN-SUFFIX,discordapp.net,MZIR-Manual",
-    "DOMAIN-SUFFIX,discord.media,MZIR-Manual",
-    "DOMAIN-SUFFIX,x.com,MZIR-Manual",
-    "DOMAIN-SUFFIX,twitter.com,MZIR-Manual",
-    "DOMAIN-SUFFIX,twimg.com,MZIR-Manual",
-    "DOMAIN-SUFFIX,t.co,MZIR-Manual",
-    "DOMAIN-SUFFIX,reddit.com,MZIR-Manual",
-    "DOMAIN-SUFFIX,redd.it,MZIR-Manual",
-    "DOMAIN-SUFFIX,pixiv.net,MZIR-Manual",
-    "DOMAIN-SUFFIX,pximg.net,MZIR-Manual",
-    "DOMAIN-SUFFIX,fanbox.cc,MZIR-Manual",
-    "DOMAIN-SUFFIX,google.com,MZIR-Manual",
-    "DOMAIN-SUFFIX,googleapis.com,MZIR-Manual",
-    "DOMAIN-SUFFIX,gstatic.com,MZIR-Manual",
-    "DOMAIN-SUFFIX,googleusercontent.com,MZIR-Manual",
-    "DOMAIN-SUFFIX,google.co.jp,MZIR-Manual",
-    "DOMAIN-SUFFIX,google.com.hk,MZIR-Manual",
-    "DOMAIN-SUFFIX,gmail.com,MZIR-Manual",
-    "DOMAIN-SUFFIX,googlevideo.net,MZIR-Manual",
-    "DOMAIN-SUFFIX,ggpht.com,MZIR-Manual",
+    "DOMAIN-SUFFIX,youtube.com,MZIR-Auto",
+    "DOMAIN-SUFFIX,youtu.be,MZIR-Auto",
+    "DOMAIN-SUFFIX,googlevideo.com,MZIR-Auto",
+    "DOMAIN-SUFFIX,ytimg.com,MZIR-Auto",
+    "DOMAIN-SUFFIX,youtube-nocookie.com,MZIR-Auto",
+    "DOMAIN-SUFFIX,youtubei.googleapis.com,MZIR-Auto",
+    "DOMAIN-SUFFIX,youtube.googleapis.com,MZIR-Auto",
+    "DOMAIN-SUFFIX,netflix.com,MZIR-Auto",
+    "DOMAIN-SUFFIX,nflxvideo.net,MZIR-Auto",
+    "DOMAIN-SUFFIX,nflximg.net,MZIR-Auto",
+    "DOMAIN-SUFFIX,nflxso.net,MZIR-Auto",
+    "DOMAIN-SUFFIX,nflxext.com,MZIR-Auto",
+    "DOMAIN-SUFFIX,disneyplus.com,MZIR-Auto",
+    "DOMAIN-SUFFIX,dssott.com,MZIR-Auto",
+    "DOMAIN-SUFFIX,spotify.com,MZIR-Auto",
+    "DOMAIN-SUFFIX,scdn.co,MZIR-Auto",
+    "DOMAIN-SUFFIX,spotifycdn.com,MZIR-Auto",
+    "DOMAIN-SUFFIX,telegram.org,MZIR-Auto",
+    "DOMAIN-SUFFIX,t.me,MZIR-Auto",
+    "DOMAIN-SUFFIX,telegram.me,MZIR-Auto",
+    "DOMAIN-SUFFIX,discord.com,MZIR-Auto",
+    "DOMAIN-SUFFIX,discord.gg,MZIR-Auto",
+    "DOMAIN-SUFFIX,discordapp.com,MZIR-Auto",
+    "DOMAIN-SUFFIX,discordapp.net,MZIR-Auto",
+    "DOMAIN-SUFFIX,discord.media,MZIR-Auto",
+    "DOMAIN-SUFFIX,x.com,MZIR-Auto",
+    "DOMAIN-SUFFIX,twitter.com,MZIR-Auto",
+    "DOMAIN-SUFFIX,twimg.com,MZIR-Auto",
+    "DOMAIN-SUFFIX,t.co,MZIR-Auto",
+    "DOMAIN-SUFFIX,reddit.com,MZIR-Auto",
+    "DOMAIN-SUFFIX,redd.it,MZIR-Auto",
+    "DOMAIN-SUFFIX,pixiv.net,MZIR-Auto",
+    "DOMAIN-SUFFIX,pximg.net,MZIR-Auto",
+    "DOMAIN-SUFFIX,fanbox.cc,MZIR-Auto",
+    "DOMAIN-SUFFIX,google.com,MZIR-Auto",
+    "DOMAIN-SUFFIX,googleapis.com,MZIR-Auto",
+    "DOMAIN-SUFFIX,gstatic.com,MZIR-Auto",
+    "DOMAIN-SUFFIX,googleusercontent.com,MZIR-Auto",
+    "DOMAIN-SUFFIX,google.co.jp,MZIR-Auto",
+    "DOMAIN-SUFFIX,google.com.hk,MZIR-Auto",
+    "DOMAIN-SUFFIX,gmail.com,MZIR-Auto",
+    "DOMAIN-SUFFIX,googlevideo.net,MZIR-Auto",
+    "DOMAIN-SUFFIX,ggpht.com,MZIR-Auto",
     "DOMAIN-SUFFIX,apple.com,DIRECT",
     "DOMAIN-SUFFIX,icloud.com,DIRECT",
     "DOMAIN-SUFFIX,icloud.net,DIRECT",
