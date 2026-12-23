@@ -8,28 +8,29 @@
 
 1. 保留 Smart 内核，关闭内置 Smart Core Override。停用 Office CN Direct、MZIR-Routes、MZIR-Routes-Windows-UU 和 MZIR Japan IEPL。保留旧条目方便回退。
 2. 在覆写页面只启用一份 `MZIR-ClashParty-v1.js`，命名为 `MZIR-ClashParty-v1`。推荐下载到本地导入，开机时无需在线获取脚本。也可以使用上方下载链接作为远程覆写。
-3. 使用规则模式。展开 MZIR-Auto，点击日本节点即可固定。点击已固定节点上的红色图钉取消固定，恢复 Smart 自动选路。
+3. 使用规则模式。在 MZIR-Select 中选择任意订阅节点，选回 MZIR-Auto 即可回到日本候选池。若此前在 Smart 组内固定过节点，点击红色图钉取消固定后恢复自动选路。
 4. 回退时停用 v1，恢复之前启用的覆写。旧版远程地址需在 main/ 后添加 Archive/0.2/。旧版安装器仅用于旧版布局。
 
-自动组从内联节点中匹配日本 IEPL S01–S04、S07–S11 和免费日本 1–7。免费节点权重为 0.1，付费节点为 1。降权不保证付费节点优先，也不表示固定概率。自动与手动共用这一候选池，排除下载专用节点和其他地区。名称不匹配或只有 provider 时，自动组会拒绝连接，请检查订阅或调整模板。UU 默认路径为 `C:\Program Files (x86)\Netease\UU`。
+自动组从内联节点中匹配日本 IEPL S01–S04、S07–S11 和免费日本 1–7。免费节点权重为 0.1，付费节点为 1。降权不保证付费节点优先，也不表示固定概率。自动组排除下载专用节点和其他地区，MZIR-Select 可手选全部节点。名称不匹配或只有 provider 时，自动组会拒绝连接，可在 MZIR-Select 手选节点或调整模板。UU 默认路径为 `C:\Program Files (x86)\Netease\UU`。
 
 ## 策略组顺序
 
 | 名称 | 初始选择 | 用途 |
 |---|---|---|
 | MZIR-Auto | Smart | 日本候选节点自动选路 |
-| MZIR-AI | MZIR-Auto | 境外 AI |
+| MZIR-Select | MZIR-Auto | 统一选择自动或任意订阅节点 |
+| MZIR-AI | MZIR-Select | 境外 AI |
 | MZIR-Game | DIRECT | 已列出的游戏服务域名 |
 | MZIR-Download | DIRECT | Flathub 仓库入口、已列出的 Steam 和 Epic 下载域名 |
-| MZIR-Final | MZIR-Auto | 未匹配流量 |
+| MZIR-Final | MZIR-Select | 未匹配流量 |
 
-后四组仅在 DIRECT 和 MZIR-Auto 之间切换。Smart 可因目标不同选择不同节点。固定节点会影响所有通过该组的流量。升级后请留意业务组选择，游戏和下载默认直连。
+后四组仅在 DIRECT 和 MZIR-Select 之间切换。Smart 可因目标不同选择不同节点。固定节点会影响所有通过该组的流量。升级后请留意业务组选择，游戏和下载默认直连。
 
 国内 AI、常用国内域名、大陆 IP、Office、常用 Apple 和 Microsoft 服务、局域网及 UU 域名默认直连。详细范围见 routes.txt。更具体的服务例外在通用域名前。未覆盖的联机 IP、UDP 或 CDN 仍可能进入兜底组。UU 直连不保证绕过 TUN。客户端 DNS 设置可能覆盖 UU 的 Fake-IP 例外。
 
 ## Quantumult X
 
-QX 继续使用原来的 MZIR-Proxy 名称。共享规则表中的 MZIR-Proxy 仅在生成 Clash 配置时转换为 MZIR-Auto。
+QX 继续使用原来的 MZIR-Proxy 名称。共享规则表中的 MZIR-Proxy 仅在生成 Clash 配置时转换为 MZIR-Select。
 
 ### 远程分流
 

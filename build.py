@@ -14,7 +14,7 @@ policies = {
 }
 # Keep the existing Quantumult X policy names and remote list stable.
 def clash_name(policy):
-    return 'MZIR-Auto' if policy == 'MZIR-Proxy' else policy
+    return 'MZIR-Select' if policy == 'MZIR-Proxy' else policy
 clash_policies = {name: list(map(clash_name, opts)) for name, opts in policies.items()}
 def qname(p):
     return p.lower() if p in ('DIRECT','REJECT') else p

@@ -1,6 +1,6 @@
 // MZIR-ClashParty-v1 | 2026-12-23 | Clash Party + mihomo-smart
 // 作为唯一的本地 JS 覆写启用。关闭内置 Smart Core Override，保留 Smart 内核。
-// 规则为导出时的快照。自动选路与手动固定共用日本节点池。
+// 规则为导出时的快照。自动仅限日本候选池，MZIR-Select 可手选全部订阅节点。
 function main(config) {
   const paid = /^(🇯🇵\s*)?日本S(0[1-47-9]|1[01])\s*\|\s*IEPL\s*$/;
   const free = /^(🇯🇵\s*)?免费-日本[1-7]-Ver\.\d+\s*$/;
@@ -14,9 +14,11 @@ function main(config) {
     name:autoName, type:'smart', proxies:pool, tolerance:80,
     'policy-priority':'免费-日本:0.1', uselightgbm:false, collectdata:false
   } : {name:autoName,type:'select',proxies:['REJECT']};
-  if (!pool.length) console.log('MZIR: 日本候选为空，请检查订阅和节点名称。');
+  if (!pool.length) console.log('MZIR: 日本候选为空，请在 MZIR-Select 手选节点。');
+  const selector = {name:'MZIR-Select', type:'select', proxies:[autoName].concat(nodes)};
+  if (providers.length) selector.use = providers;
   const policies = __POLICIES__;
-  const groups = [auto];
+  const groups = [auto, selector];
   for (const name of Object.keys(policies)) {
     groups.push({name, type:'select', proxies:policies[name]});
   }
