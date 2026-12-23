@@ -12,6 +12,10 @@ policies = {
     'MZIR-Download':['DIRECT','MZIR-Proxy'],
     'MZIR-Final':['MZIR-Proxy','DIRECT']
 }
+# Keep the existing Quantumult X policy names and remote list stable.
+def clash_name(policy):
+    return 'MZIR-Manual' if policy == 'MZIR-Proxy' else policy
+clash_policies = {name: list(map(clash_name, opts)) for name, opts in policies.items()}
 def qname(p):
     return p.lower() if p in ('DIRECT','REJECT') else p
 qx = ['[policy]', 'url-latency-benchmark = MZIR-Auto, server-tag-regex=.+, check-interval=600, tolerance=80',
@@ -29,7 +33,7 @@ for line in read('routes.txt').splitlines():
     qx.append('# '+category)
     for t in targets:
         if category == 'Final':
-            rules.append('MATCH,'+policy)
+            rules.append('MATCH,'+clash_name(policy))
             qx.append('final, '+qname(policy))
             continue
         if category == 'Geo':
@@ -40,12 +44,12 @@ for line in read('routes.txt').splitlines():
             m,q,t = 'DOMAIN','host',t[1:]
         else:
             m,q = 'DOMAIN-SUFFIX','host-suffix'
-        rules.append(f'{m},{t},{policy}'+(',no-resolve' if '/' in t else ''))
+        rules.append(f'{m},{t},{clash_name(policy)}'+(',no-resolve' if '/' in t else ''))
         qx.append(f'{q}, {t}, {qname(policy)}')
         # 局域网和大陆 IP 兜底随本机配置保留，Final 已在上方单独处理。
         if category not in ('LAN', 'Geo'):
             remote_qx.append(qx[-1])
 write('MZIR-QX.list','\n'.join(remote_qx))
 write('QuantumultX.conf','\n'.join(qx))
-write('MZIR-ClashParty-v1.js', read('MZIR-ClashParty-v1.template.js').replace('__POLICIES__',json.dumps(policies,indent=2)).replace('__RULES__',json.dumps(rules,indent=4)).rstrip())
+write('MZIR-ClashParty-v1.js', read('MZIR-ClashParty-v1.template.js').replace('__POLICIES__',json.dumps(clash_policies,indent=2)).replace('__RULES__',json.dumps(rules,indent=4)).rstrip())
 write('Mihomo-rules.yaml','rules:\n'+'\n'.join('  - '+json.dumps(r) for r in rules))

@@ -16,19 +16,17 @@ function main(config) {
     name:autoName, type:'smart', proxies:pool, tolerance:80,
     'policy-priority':'免费-日本:0.1', uselightgbm:false, collectdata:false
   } : {name:autoName,type:'select',proxies:['REJECT']};
-  if (!pool.length) console.log('MZIR: 日本候选为空，自动模式暂停，请在 MZIR-Proxy 手选节点。');
-  const selector = Object.assign({}, choices, {name:'MZIR-Proxy',type:'select',
+  if (!pool.length) console.log('MZIR: 日本候选为空，自动模式暂停，请在 MZIR-Manual 手选节点。');
+  const selector = Object.assign({}, choices, {name:'MZIR-Manual',type:'select',
     proxies:[auto.name].concat(nodes)});
   const policies = __POLICIES__;
-  const groups = [selector];
+  const groups = [auto, selector];
   for (const name of Object.keys(policies)) {
     groups.push({name, type:'select', proxies:policies[name]});
   }
   const reserved = groups.map(g=>g.name);
-  reserved.push(auto.name);
   if (nodes.concat(old.map(g=>g.name)).some(n=>reserved.includes(n)))
     throw Error('MZIR-ClashParty-v1 名称冲突，请停用重复覆写');
-  groups.push(auto);
   // 保留 Smart、链式节点、提供器及 DNS 等仍引用的旧组，避免悬空引用。
   const keep = new Set([auto.name]);
   const remaining = Object.assign({}, config);
