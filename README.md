@@ -17,14 +17,14 @@
 
 | 名称 | 初始选择 | 用途 |
 |---|---|---|
-| MZIR-Auto | Smart | 日本候选节点自动选路 |
 | MZIR-Select | MZIR-Auto | 统一选择自动或任意订阅节点 |
 | MZIR-AI | MZIR-Select | 境外 AI |
 | MZIR-Game | DIRECT | 已列出的游戏服务域名 |
 | MZIR-Download | DIRECT | Flathub 仓库入口、已列出的 Steam 和 Epic 下载域名 |
 | MZIR-Final | MZIR-Select | 未匹配流量 |
+| MZIR-Auto | Smart | 日本候选节点自动选路 |
 
-后四组仅在 DIRECT 和 MZIR-Select 之间切换。Smart 可因目标不同选择不同节点。固定节点会影响所有通过该组的流量。升级后请留意业务组选择，游戏和下载默认直连。
+中间四个业务组仅在 DIRECT 和 MZIR-Select 之间切换。Smart 可因目标不同选择不同节点。固定节点会影响所有通过该组的流量。升级后请留意业务组选择，游戏和下载默认直连。
 
 国内 AI、常用国内域名、大陆 IP、Office、常用 Apple 和 Microsoft 服务、局域网及 UU 域名默认直连。详细范围见 routes.txt。更具体的服务例外在通用域名前。未覆盖的联机 IP、UDP 或 CDN 仍可能进入兜底组。UU 直连不保证绕过 TUN。客户端 DNS 设置可能覆盖 UU 的 Fake-IP 例外。
 

@@ -35,10 +35,11 @@ function main(config) {
     "DIRECT"
   ]
 };
-  const groups = [auto, selector];
+  const groups = [selector];
   for (const name of Object.keys(policies)) {
     groups.push({name, type:'select', proxies:policies[name]});
   }
+  groups.push(auto);
   const reserved = groups.map(g=>g.name);
   if (nodes.concat(old.map(g=>g.name)).some(n=>reserved.includes(n)))
     throw Error('MZIR-ClashParty-v1 名称冲突，请停用重复覆写');
