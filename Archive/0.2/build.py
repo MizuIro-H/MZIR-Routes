@@ -1,0 +1,54 @@
+"""Python 3.9+ | 仅生成离线配置，不连接客户端。"""
+from pathlib import Path
+import json
+root = Path(__file__).resolve().parent
+def read(name):
+    return (root/name).read_text(encoding='utf-8-sig')
+def write(name, data):
+    (root/name).write_text(data+'\n', encoding='utf-8')
+policies = {
+    'MZIR-AI':['MZIR-Proxy','DIRECT'],
+    'MZIR-Game':['DIRECT','MZIR-Proxy'],
+    'MZIR-Download':['DIRECT','MZIR-Proxy'],
+    'MZIR-Final':['MZIR-Proxy','DIRECT']
+}
+def qname(p):
+    return p.lower() if p in ('DIRECT','REJECT') else p
+qx = ['[policy]', 'url-latency-benchmark = MZIR-Auto, server-tag-regex=.+, check-interval=600, tolerance=80',
+      'static = MZIR-Proxy, MZIR-Auto, server-tag-regex=.+']
+for name, options in policies.items():
+    qx.append('static = '+', '.join([name]+list(map(qname,options))))
+qx += ['', '[filter_local]']
+remote_qx = []
+rules = []
+for line in read('routes.txt').splitlines():
+    fields = line.partition('#')[0].split()
+    if not fields:
+        continue
+    policy, category, *targets = fields
+    qx.append('# '+category)
+    for t in targets:
+        if category == 'Final':
+            rules.append('MATCH,'+policy)
+            qx.append('final, '+qname(policy))
+            continue
+        if category == 'Geo':
+            m,q = 'GEOIP','geoip'
+        elif '/' in t:
+            m,q = ('IP-CIDR6','ip6-cidr') if ':' in t else ('IP-CIDR','ip-cidr')
+        elif t.startswith('='):
+            m,q,t = 'DOMAIN','host',t[1:]
+        else:
+            m,q = 'DOMAIN-SUFFIX','host-suffix'
+        rules.append(f'{m},{t},{policy}'+(',no-resolve' if '/' in t else ''))
+        qx.append(f'{q}, {t}, {qname(policy)}')
+        # 局域网和大陆 IP 兜底随本机配置保留，Final 已在上方单独处理。
+        if category not in ('LAN', 'Geo'):
+            remote_qx.append(qx[-1])
+write('MZIR-QX.list','\n'.join(remote_qx))
+write('QuantumultX.conf','\n'.join(qx))
+write('MZIR-Routes.js', read('party.template.js').replace('__POLICIES__',json.dumps(policies,indent=2)).replace('__RULES__',json.dumps(rules,indent=4)))
+write('Mihomo-rules.yaml','rules:\n'+'\n'.join('  - '+json.dumps(r) for r in rules))
+# 旧客户端过渡用，两个旧文件均由新版生成，避免重复维护。
+for suffix in ('.js', '-Windows-UU.js'):
+    (root/('PersonalRoutes'+suffix)).write_bytes((root/('MZIR-Routes'+suffix)).read_bytes())

@@ -1,0 +1,32 @@
+# 每行依次为策略、分类、匹配项。默认后缀，= 精确主机，含 / 的为网段。
+DIRECT LAN =localhost local lan home.arpa
+DIRECT LAN 127.0.0.0/8 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16 169.254.0.0/16 ::1/128 fc00::/7 fe80::/10
+# 在这里添加例外，如 DIRECT Custom =intranet.example.org
+# REJECT Custom ads.example.org
+DIRECT UU uu.163.com =uu.fp.ps.netease.com =uuo.fp.ps.netease.com =uu.gdl.netease.com =uu.res.netease.com
+DIRECT Office office.com office.net officeapps.live.com
+DIRECT Updates dl.delivery.mp.microsoft.com windowsupdate.com windowsupdate.microsoft.com update.microsoft.com delivery.mp.microsoft.com
+DIRECT AppleCDN push.apple.com mzstatic.com =swcdn.apple.com =updates.cdn-apple.com =appldnld.apple.com
+MZIR-AI OpenAI openai.com chatgpt.com oaistatic.com oaiusercontent.com chatgpt.live
+MZIR-AI Claude anthropic.com claude.ai claude.com claudeusercontent.com claudeassets.com
+MZIR-AI GoogleAI gemini.google.com aistudio.google.com ai.google.dev antigravity.google antigravity.google.com generativelanguage.googleapis.com cloudaicompanion.googleapis.com cloudcode-pa.googleapis.com daily-cloudcode-pa.googleapis.com aiplatform.googleapis.com
+MZIR-AI xAI grok.com x.ai
+DIRECT ChinaAI deepseek.com bigmodel.cn zhipuai.cn kimi.com moonshot.cn qwen.ai doubao.com
+# 只有仓库下载入口跟随下载策略，网站及其他子域保留开发代理。
+MZIR-Download FlathubRepo =dl.flathub.org
+MZIR-Proxy Dev github.com github.io githubassets.com githubusercontent.com githubcopilot.com ghcr.io gitlab.com docker.io docker.com quay.io npmjs.org npmjs.com pypi.org pythonhosted.org crates.io rustup.rs nuget.org flathub.org brew.sh huggingface.co openrouter.ai
+DIRECT Mirrors =mirrors.tuna.tsinghua.edu.cn =mirrors.ustc.edu.cn =mirrors.aliyun.com =mirrors.cloud.tencent.com
+MZIR-Download SteamCDN steampipe.steamcontent.tnkjmec.com steampowered.com.8686c.com steamcontent.com steamserver.net =steamcdn-a.akamaihd.net
+MZIR-Proxy SteamWeb steampowered.com steamcommunity.com steamstatic.com steamusercontent.com
+MZIR-Game SteamNet steamgames.com steam-chat.com
+MZIR-Download EpicCDN =epicgames-download1.akamaized.net =epicgames-download2.akamaized.net =epicgames-download3.akamaized.net =epicgames-download4.akamaized.net =epicgames-download5.akamaized.net =epicgames-download6.akamaized.net =epicgames-download7.akamaized.net =epicgames-download8.akamaized.net =epicgames-download9.akamaized.net download.epicgames.com download2.epicgames.com download3.epicgames.com download4.epicgames.com
+MZIR-Game Games osu.ppy.sh ppy.sh epicgames.com xboxlive.com xbox.com
+MZIR-Proxy YouTube youtube.com youtu.be googlevideo.com ytimg.com youtube-nocookie.com youtubei.googleapis.com youtube.googleapis.com
+MZIR-Proxy Streaming netflix.com nflxvideo.net nflximg.net nflxso.net nflxext.com disneyplus.com dssott.com spotify.com scdn.co spotifycdn.com
+MZIR-Proxy Social telegram.org t.me telegram.me discord.com discord.gg discordapp.com discordapp.net discord.media x.com twitter.com twimg.com t.co reddit.com redd.it pixiv.net pximg.net fanbox.cc
+MZIR-Proxy Google google.com googleapis.com gstatic.com googleusercontent.com google.co.jp google.com.hk gmail.com googlevideo.net ggpht.com
+DIRECT Apple apple.com icloud.com icloud.net icloud-content.com me.com apple-cloudkit.com
+DIRECT Microsoft microsoft.com microsoftonline.com live.com onedrive.com 1drv.com 1drv.ms sharepoint.com outlook.com
+DIRECT CN netease.com cn qq.com gtimg.com wechat.com weixin.com bilibili.com bilivideo.com biliapi.net biliapi.com hdslb.com acgvideo.com iqiyi.com qiyi.com youku.com 163.com 126.com baidu.com bdstatic.com taobao.com tmall.com jd.com alipay.com alicdn.com zhihu.com zhimg.com douyin.com weibo.com sina.com.cn mi.com xiaomi.com huawei.com csdn.net gitee.com
+DIRECT Geo CN
+MZIR-Final Final *

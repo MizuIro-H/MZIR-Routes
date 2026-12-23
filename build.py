@@ -47,8 +47,5 @@ for line in read('routes.txt').splitlines():
             remote_qx.append(qx[-1])
 write('MZIR-QX.list','\n'.join(remote_qx))
 write('QuantumultX.conf','\n'.join(qx))
-write('MZIR-Routes.js', read('party.template.js').replace('__POLICIES__',json.dumps(policies,indent=2)).replace('__RULES__',json.dumps(rules,indent=4)))
+write('MZIR-ClashParty-v1.js', read('MZIR-ClashParty-v1.template.js').replace('__POLICIES__',json.dumps(policies,indent=2)).replace('__RULES__',json.dumps(rules,indent=4)).rstrip())
 write('Mihomo-rules.yaml','rules:\n'+'\n'.join('  - '+json.dumps(r) for r in rules))
-# 旧客户端过渡用，两个旧文件均由新版生成，避免重复维护。
-for suffix in ('.js', '-Windows-UU.js'):
-    (root/('PersonalRoutes'+suffix)).write_bytes((root/('MZIR-Routes'+suffix)).read_bytes())
