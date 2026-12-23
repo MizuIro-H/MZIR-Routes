@@ -1,6 +1,6 @@
 # MZIR-Route
 
-[下载整合覆写](https://raw.githubusercontent.com/MizuIro-H/MZIR-Routes/main/MZIR-ClashParty-v1.js) · [旧版归档](Archive/README.md) · [Quantumult X 远程分流](https://raw.githubusercontent.com/MizuIro-H/MZIR-Routes/main/MZIR-QX.list)
+[下载整合覆写](https://raw.githubusercontent.com/MizuIro-H/MZIR-Routes/main/MZIR-ClashParty-v1.js) · [旧版归档](Archive/README.md) · [Quantumult X 远程分流](https://raw.githubusercontent.com/MizuIro-H/MZIR-Routes/main/MZIR-QX-Select.list)
 
 ## Clash Party
 
@@ -30,21 +30,21 @@
 
 ## Quantumult X
 
-QX 继续使用原来的 MZIR-Proxy 名称。共享规则表中的 MZIR-Proxy 仅在生成 Clash 配置时转换为 MZIR-Select。
+Clash 与 QX 使用相同的六个组。在 MZIR-Select 选 MZIR-Auto 可自动接管，也可以直接指定订阅节点。旧版 MZIR-QX.list 仅供使用 MZIR-Proxy 的旧配置。迁移时同时替换 [policy] 和远程列表地址，不要同时启用两个列表。
 
-在 MZIR-Proxy 选 MZIR-Auto 使用 available，选 MZIR-Manual 可手选所有节点。有请求且当前节点不可用时，QX 按候选顺序选择首个可用节点，空闲时不定时检测。请按实际订阅核对完整节点名（含国旗、空格和免费节点版本号）。节点改名后需更新 [policy]，远程分流不会更新候选名单。
+QX 使用 available。有请求且当前节点不可用时，QX 按候选顺序选择首个可用节点，空闲时不定时检测。请按实际订阅核对完整节点名（含国旗、空格和免费节点版本号）。节点改名后需更新 [policy]，远程分流不会更新候选名单。
 
 ### 远程分流
 
 保留个人订阅、DNS、重写和证书。使用 `QuantumultX.conf` 中的策略组，在 `[filter_remote]` 顶部加入以下一行：
 
 ```ini
-https://raw.githubusercontent.com/MizuIro-H/MZIR-Routes/main/MZIR-QX.list, tag=MZIR-Routes, update-interval=86400, opt-parser=false, enabled=true
+https://raw.githubusercontent.com/MizuIro-H/MZIR-Routes/main/MZIR-QX-Select.list, tag=MZIR-Routes, update-interval=86400, opt-parser=false, enabled=true
 ```
 
 不要指定 force-policy，列表中的每条规则都有自己的出口。首次导入后更新该资源，后续更新间隔为一天。保留本地 LAN、个人例外、GeoIP CN 及唯一的 final，移除已迁移的同名本地业务规则。首次下载失败时，未匹配流量可能走兜底策略。策略组名称和本地规则不会随列表更新。
 
-维护时修改 routes.txt，执行 python build.py，将生成的 MZIR-QX.list 一同提交。请勿提交个人 Profile。
+维护时修改 routes.txt，执行 python build.py，将生成的新旧两份 QX 列表 一同提交。请勿提交个人 Profile。
 
 ### 本地分流（备用）
 
