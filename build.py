@@ -29,6 +29,14 @@ for line in read('routes.txt').splitlines():
         continue
     policy, category, *targets = fields
     qx.append('# '+category)
+    if category == 'OsuBeatmaps':
+        # Mihomo matches all numeric mirrors. QX uses explicit host names.
+        rules.append('DOMAIN-REGEX,^bm[0-9]+[.]ppy[.]sh$,' + policy_name(policy))
+        for i in range(1, int(targets[0]) + 1):
+            entry = f'host, bm{i}.ppy.sh, {qname(policy)}'
+            qx.append(entry)
+            remote_qx.append(entry)
+        continue
     for t in targets:
         if category == 'Final':
             rules.append('MATCH,'+policy_name(policy))
