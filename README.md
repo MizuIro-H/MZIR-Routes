@@ -4,14 +4,14 @@
 
 ## Clash Party
 
-适用于 Windows 的 mihomo-smart 内核，包含公共分流、Office 直连、网易 UU 进程直连及日本节点筛选。需要自备节点订阅。脚本替换订阅规则，原订阅的广告拦截和其他自定义分流将不再生效。
+适用于 Windows 的普通 Mihomo 或 Smart 内核，包含公共分流、Office 直连、网易 UU 进程直连及日本节点筛选。需要自备节点订阅。脚本替换订阅规则，原订阅的广告拦截和其他自定义分流将不再生效。
 
-1. 保留 Smart 内核，关闭内置 Smart Core Override。停用 Office CN Direct、MZIR-Routes、MZIR-Routes-Windows-UU 和 MZIR Japan IEPL。保留旧条目方便回退。
+1. 关闭内置 Smart Core Override。停用 Office CN Direct、MZIR-Routes、MZIR-Routes-Windows-UU 和 MZIR Japan IEPL。保留旧条目方便回退。
 2. 在覆写页面只启用一份 `MZIR-ClashParty-v1.js`，命名为 `MZIR-ClashParty-v1`。推荐下载到本地导入，开机时无需在线获取脚本。也可以使用上方下载链接作为远程覆写。
-3. 使用规则模式。在 MZIR-Select 中选择任意订阅节点，选回 MZIR-Auto 即可回到日本候选池。若此前在 Smart 组内固定过节点，点击红色图钉取消固定后恢复自动选路。
+3. 使用规则模式。在 MZIR-Select 中选择任意订阅节点，选回 MZIR-Auto 即可回到日本候选池。请勿在自动组内固定节点。
 4. 回退时停用 v1，恢复之前启用的覆写。旧版远程地址需在 main/ 后添加 Archive/0.2/。旧版安装器仅用于旧版布局。
 
-自动组从内联节点中匹配日本 IEPL S01–S04、S07–S11 和免费日本 1–7。免费节点权重为 0.1，付费节点为 1。降权不保证付费节点优先，也不表示固定概率。自动组排除下载专用节点和其他地区，MZIR-Select 可手选全部节点。名称不匹配或只有 provider 时，自动组会拒绝连接，可在 MZIR-Select 手选节点或调整模板。UU 默认路径为 `C:\Program Files (x86)\Netease\UU`。
+自动组从内联节点中匹配日本 IEPL S01–S04、S07–S11 和免费日本 1–7。Fallback 每 60 秒检查一次，超时 5 秒。先按编号选择首个可用的付费节点，再按编号选择免费节点。高优先级节点恢复后可切回。自动组排除下载专用节点和其他地区，MZIR-Select 可手选全部节点。名称不匹配或只有 provider 时，自动组会拒绝连接，可在 MZIR-Select 手选节点或调整模板。UU 默认路径为 `C:\Program Files (x86)\Netease\UU`。
 
 ## 策略组顺序
 
@@ -22,15 +22,17 @@
 | MZIR-Game | DIRECT | 已列出的游戏服务域名 |
 | MZIR-Download | DIRECT | Flathub 仓库入口、已列出的 Steam 和 Epic 下载域名 |
 | MZIR-Final | MZIR-Select | 未匹配流量 |
-| MZIR-Auto | Smart | 日本候选节点自动选路 |
+| MZIR-Auto | Fallback | 日本节点按顺序故障转移 |
 
-中间四个业务组仅在 DIRECT 和 MZIR-Select 之间切换。Smart 可因目标不同选择不同节点。固定节点会影响所有通过该组的流量。升级后请留意业务组选择，游戏和下载默认直连。
+中间四个业务组仅在 DIRECT 和 MZIR-Select 之间切换。手选具体节点时不自动接管。升级后请留意业务组选择，游戏和下载默认直连。
 
 国内 AI、常用国内域名、大陆 IP、Office、常用 Apple 和 Microsoft 服务、局域网及 UU 域名默认直连。详细范围见 routes.txt。更具体的服务例外在通用域名前。未覆盖的联机 IP、UDP 或 CDN 仍可能进入兜底组。UU 直连不保证绕过 TUN。客户端 DNS 设置可能覆盖 UU 的 Fake-IP 例外。
 
 ## Quantumult X
 
 QX 继续使用原来的 MZIR-Proxy 名称。共享规则表中的 MZIR-Proxy 仅在生成 Clash 配置时转换为 MZIR-Select。
+
+在 MZIR-Proxy 选 MZIR-Auto 使用 available，选 MZIR-Manual 可手选所有节点。有请求且当前节点不可用时，QX 按候选顺序选择首个可用节点，空闲时不定时检测。请按实际订阅核对完整节点名（含国旗、空格和免费节点版本号）。节点改名后需更新 [policy]，远程分流不会更新候选名单。
 
 ### 远程分流
 
@@ -46,7 +48,7 @@ https://raw.githubusercontent.com/MizuIro-H/MZIR-Routes/main/MZIR-QX.list, tag=M
 
 ### 本地分流（备用）
 
-先复制现有配置留作回退。QuantumultX.conf 是合并片段，保留原服务器、DNS 及通用设置。把 [policy] 合入同名区段，移除冲突的旧组，将 [filter_local] 替换成片段的本地规则，只保留一个 final。停用先于本地规则命中的旧远程分流。MZIR-Auto 使用延迟选择，默认正则涵盖所有带标签节点。无 Windows 进程规则。恢复原配置即可回退。
+先复制现有配置留作回退。QuantumultX.conf 是合并片段，保留原服务器、DNS 及通用设置。把 [policy] 合入同名区段，移除冲突的旧组，将 [filter_local] 替换成片段的本地规则，只保留一个 final。停用先于本地规则命中的旧远程分流。无 Windows 进程规则。恢复原配置即可回退。
 
 ## 维护
 

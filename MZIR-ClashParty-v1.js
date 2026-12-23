@@ -1,5 +1,5 @@
-// MZIR-ClashParty-v1 | 2026-12-23 | Clash Party + mihomo-smart
-// 作为唯一的本地 JS 覆写启用。关闭内置 Smart Core Override，保留 Smart 内核。
+// MZIR-ClashParty-v1 | 2026-12-23 | Clash Party + Mihomo Fallback
+// 作为唯一的本地 JS 覆写启用。关闭内置 Smart Core Override，普通和 Smart 内核均可。
 // 规则为导出时的快照。自动仅限日本候选池，MZIR-Select 可手选全部订阅节点。
 function main(config) {
   const paid = /^(🇯🇵\s*)?日本S(0[1-47-9]|1[01])\s*\|\s*IEPL\s*$/;
@@ -8,11 +8,13 @@ function main(config) {
   const nodes = (config.proxies || []).map(p => p.name).filter(Boolean);
   const providers = Object.keys(config['proxy-providers'] || {});
   if (!nodes.length && !providers.length) throw Error('MZIR-ClashParty-v1 缺少节点来源');
-  const pool = nodes.filter(n=>paid.test(n)).concat(nodes.filter(n=>free.test(n)));
+  const number = n => Number(n.match(/日本S?(\d+)/)[1]);
+  const ordered = re => nodes.filter(n=>re.test(n)).sort((a,b)=>number(a)-number(b));
+  const pool = ordered(paid).concat(ordered(free));
   const autoName = 'MZIR-Auto';
   const auto = pool.length ? {
-    name:autoName, type:'smart', proxies:pool, tolerance:80,
-    'policy-priority':'免费-日本:0.1', uselightgbm:false, collectdata:false
+    name:autoName, type:'fallback', proxies:pool,
+    url:'https://www.gstatic.com/generate_204', interval:60, timeout:5000, lazy:false
   } : {name:autoName,type:'select',proxies:['REJECT']};
   if (!pool.length) console.log('MZIR: 日本候选为空，请在 MZIR-Select 手选节点。');
   const selector = {name:'MZIR-Select', type:'select', proxies:[autoName].concat(nodes)};
