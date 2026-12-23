@@ -20,6 +20,7 @@ MZIR-Download SteamCDN steampipe.steamcontent.tnkjmec.com steampowered.com.8686c
 MZIR-Proxy SteamWeb steampowered.com steamcommunity.com steamstatic.com steamusercontent.com
 MZIR-Game SteamNet steamgames.com steam-chat.com
 MZIR-Download EpicCDN =epicgames-download1.akamaized.net =epicgames-download2.akamaized.net =epicgames-download3.akamaized.net =epicgames-download4.akamaized.net =epicgames-download5.akamaized.net =epicgames-download6.akamaized.net =epicgames-download7.akamaized.net =epicgames-download8.akamaized.net =epicgames-download9.akamaized.net download.epicgames.com download2.epicgames.com download3.epicgames.com download4.epicgames.com
+MZIR-Proxy OsuSpectator =spectator.ppy.sh =spectator.osu.ppy.sh
 MZIR-Game Games osu.ppy.sh ppy.sh epicgames.com xboxlive.com xbox.com
 MZIR-Proxy YouTube youtube.com youtu.be googlevideo.com ytimg.com youtube-nocookie.com youtubei.googleapis.com youtube.googleapis.com
 MZIR-Proxy Streaming netflix.com nflxvideo.net nflximg.net nflxso.net nflxext.com disneyplus.com dssott.com spotify.com scdn.co spotifycdn.com

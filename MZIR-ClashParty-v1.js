@@ -173,6 +173,8 @@ function main(config) {
     "DOMAIN-SUFFIX,download2.epicgames.com,MZIR-Download",
     "DOMAIN-SUFFIX,download3.epicgames.com,MZIR-Download",
     "DOMAIN-SUFFIX,download4.epicgames.com,MZIR-Download",
+    "DOMAIN,spectator.ppy.sh,MZIR-Select",
+    "DOMAIN,spectator.osu.ppy.sh,MZIR-Select",
     "DOMAIN-SUFFIX,osu.ppy.sh,MZIR-Game",
     "DOMAIN-SUFFIX,ppy.sh,MZIR-Game",
     "DOMAIN-SUFFIX,epicgames.com,MZIR-Game",
@@ -272,7 +274,6 @@ function main(config) {
     "GEOIP,CN,DIRECT",
     "MATCH,MZIR-Final"
 ];
-  config.rules.unshift('AND,((PROCESS-NAME,apl_ref.exe),(DOMAIN-SUFFIX,ppy.sh)),MZIR-Select');
   return applyWindowsUU(config);
 }
 

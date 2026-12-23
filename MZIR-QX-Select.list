@@ -95,6 +95,8 @@ host-suffix, download.epicgames.com, MZIR-Download
 host-suffix, download2.epicgames.com, MZIR-Download
 host-suffix, download3.epicgames.com, MZIR-Download
 host-suffix, download4.epicgames.com, MZIR-Download
+host, spectator.ppy.sh, MZIR-Select
+host, spectator.osu.ppy.sh, MZIR-Select
 host-suffix, osu.ppy.sh, MZIR-Game
 host-suffix, ppy.sh, MZIR-Game
 host-suffix, epicgames.com, MZIR-Game

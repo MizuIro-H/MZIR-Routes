@@ -13,7 +13,7 @@
 
 自动组从内联节点中匹配日本 IEPL S01–S04、S07–S11 和免费日本 1–7。Fallback 启用懒检测，检查间隔 300 秒，超时 5 秒。连接失败阈值为 2，触发额外健康检查。先按编号选择首个可用的付费节点，再按编号选择免费节点。高优先级节点恢复后可切回。自动组排除下载专用节点和其他地区，MZIR-Select 可手选全部节点。名称不匹配或只有 provider 时，自动组会拒绝连接，可在 MZIR-Select 手选节点或调整模板。UU 默认路径为 `C:\Program Files (x86)\Netease\UU`。
 
-Windows 下，`apl_ref.exe` 访问 `ppy.sh` 及其子域名时优先走 `MZIR-Select`。其他进程仍按原游戏规则分流。
+Clash 和 QX 仅将 `spectator.ppy.sh`、`spectator.osu.ppy.sh` 精确匹配到 `MZIR-Select`。其余 `ppy.sh` 流量继续跟随 `MZIR-Game`，包括 apl_ref.exe 的其他请求。
 
 ## 策略组顺序
 

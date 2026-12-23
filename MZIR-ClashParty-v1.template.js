@@ -47,7 +47,6 @@ function main(config) {
   config['proxy-groups'] = groups;
   delete config['sub-rules'];
   config.rules = __RULES__;
-  config.rules.unshift('AND,((PROCESS-NAME,apl_ref.exe),(DOMAIN-SUFFIX,ppy.sh)),MZIR-Select');
   return applyWindowsUU(config);
 }
 
