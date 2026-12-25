@@ -1,5 +1,7 @@
 # MZIR-Routes
 
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE)
+
 ## 免责声明
 
 本仓库仅用于管理个人自用的分流规则，**不推荐直接套用**。规则按作者的网络环境、客户端和使用习惯编写。直接导入可能覆盖现有分流，导致部分服务无法连接、意外直连或产生额外代理流量。
